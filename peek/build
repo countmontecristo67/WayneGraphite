@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$(realpath "$0")")"
+arch=$(g++ -dumpmachine)
+root=${SYSROOT:-/usr}
+inc=$root/include
+qt=$inc/$arch/qt6
+out=${OUT:-"$HOME/.local/share/WayneGraphite/qt/generic"}
+mkdir -p "$out"
+temp=$(mktemp -d)
+trap 'rm -f "$temp/peek.moc";rmdir "$temp"' EXIT
+"$root/lib/qt6/libexec/moc" -I"$qt" -I"$qt/QtCore" -I"$qt/QtGui" peek.cpp -o "$temp/peek.moc"
+g++ -std=c++17 -shared -fPIC -O2 -Wl,-z,defs -I"$temp" -I"$qt" -I"$qt"/{QtCore,QtGui,QtWidgets} -I"$root/lib/$arch/qt6/mkspecs/linux-g++" -I"$inc"/KF6 -I"$inc"/KF6/{KIO,KIOCore,KCoreAddons,KConfigCore} peek.cpp -l:libdolphinprivate.so.6 -l:libKF6KIOCore.so.6 -l:libQt6Widgets.so.6 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -o "$out/waynepeek.new"
+mv "$out/waynepeek.new" "$out/libwaynepeek.so"

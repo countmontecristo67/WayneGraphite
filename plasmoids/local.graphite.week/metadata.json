@@ -1,0 +1,18 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "local.graphite.week",
+    "Name": "WayneGraphite · Неделя",
+    "Description": "Время, дата и календарь недели",
+    "Icon": "view-calendar-week",
+    "Authors": [
+      {
+        "Name": "Local"
+      }
+    ],
+    "License": "MIT",
+    "Category": "Date and Time",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

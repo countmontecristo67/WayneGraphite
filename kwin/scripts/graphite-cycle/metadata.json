@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Id": "graphite-cycle",
+    "Name": "WayneGraphite Cycle",
+    "Description": "Комнаты по кругу",
+    "EnabledByDefault": false,
+    "License": "GPL-3.0"
+  },
+  "X-Plasma-API": "javascript"
+}

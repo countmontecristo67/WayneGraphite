@@ -1,0 +1,16 @@
+[Unit]
+Description=WayneGraphite Shelf, Notes, Ambient, Projects and Bat Signal
+After=plasma-plasmashell.service plasma-kactivitymanagerd.service
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=local.graphite.Widgets
+ExecStart=%h/.local/share/WayneGraphite/widgets/run
+Environment=GDK_BACKEND=wayland
+UMask=0077
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=graphical-session.target

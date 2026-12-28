@@ -1,0 +1,18 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "local.graphite.studio",
+    "Name": "WayneGraphite · Студия · Фокус и система",
+    "Description": "Таймер рабочих сессий и нагрузка системы",
+    "Icon": "clock",
+    "Authors": [
+      {
+        "Name": "Local"
+      }
+    ],
+    "Category": "Utilities",
+    "License": "MIT",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

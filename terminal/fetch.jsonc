@@ -1,0 +1,13 @@
+{
+  "logo": {"type":"file-raw", "source":"~/.config/graphite/logo.txt", "padding":{"left":1,"right":4}, "color":{"1":"38;2;186;214;205","2":"38;2;239;243;238","3":"38;2;161;174;178"}},
+  "display":{"separator":"   ","color":{"keys":"38;2;153;190;179","output":"38;2;228;233;231"}},
+  "modules":[
+    {"type":"custom","format":"\u001b[1;38;2;199;224;214mW A Y N E G R A P H I T E\u001b[0m"},
+    {"type":"os","key":"os     ","format":"{pretty-name}"},
+    {"type":"kernel","key":"kernel ","format":"{release}"},
+    {"type":"de","key":"desktop"},
+    {"type":"memory","key":"memory ","format":"{used} / {total}"},
+    {"type":"uptime","key":"uptime "},
+    {"type":"colors","symbol":"circle","block":{"width":2},"paddingLeft":0,"range":[0,7]}
+  ]
+}

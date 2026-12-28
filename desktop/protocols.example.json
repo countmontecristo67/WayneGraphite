@@ -1,0 +1,9 @@
+{
+  "vpn": "",
+  "profiles": {
+    "work": {"name": "Работа", "room": "Работа", "browser": true, "codex": true},
+    "study": {"name": "Учёба", "room": "Работа", "browser": true, "study": true},
+    "rest": {"name": "Отдых", "browser": true},
+    "focus": {"name": "Фокус", "room": "Дзен", "focus": true}
+  }
+}

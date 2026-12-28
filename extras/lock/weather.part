@@ -1,0 +1,23 @@
+                Item {
+                    width:parent.width; height:visible?30:0
+                    property int code:-1
+                    property string temp:""
+                    property int stamp:0
+                    visible:code>=0 && Math.abs(clock.now.getTime()/1000-stamp)<10800
+                    Core.Settings { id: cache; location:"file://@HOME@/.cache/wayne-weather.ini" }
+                    function update(){
+                        cache.sync()
+                        code=Number(cache.value("code",-1))
+                        stamp=Number(cache.value("stamp",0))
+                        let n=Number(cache.value("temperature",0))
+                        temp=(n>0?"+":"")+n+"°"
+                    }
+                    Component.onCompleted:update()
+                    Timer {running:true;repeat:true;interval:600000;onTriggered:parent.update()}
+                    Text {
+                        anchors.horizontalCenter:parent.horizontalCenter;y:7
+                        color:"#bed4e6";font.pixelSize:Math.max(12,clock.height*.065);font.letterSpacing:.5
+                        property int c:parent.code
+                        text:"Москва   ·   "+parent.temp+"   ·   "+(c===0?"Ясно":c<3?"Переменная облачность":c===3?"Пасмурно":c<50?"Туман":c<60?"Морось":c<70?"Дождь":c<80?"Снег":c<85?"Ливень":c<90?"Снегопад":"Гроза")
+                    }
+                }

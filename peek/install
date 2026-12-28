@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$(realpath "$0")")"
+test -f "$HOME/.local/share/WayneGraphite/qt/generic/libwaynepeek.so"
+install -Dm755 wayne-dolphin "$HOME/.local/bin/wayne-dolphin"
+mkdir -p "$HOME/.local/share/applications" "$HOME/.config/systemd/user/plasma-dolphin.service.d"
+app="$HOME/.local/share/applications/org.kde.dolphin.desktop"
+if [[ -f $app ]] && ! grep -q 'wayne-dolphin' "$app";then echo 'Custom Dolphin launcher exists' >&2;exit 1;fi
+sed "s|^Exec=dolphin |Exec=\"$HOME/.local/bin/wayne-dolphin\" |" /usr/share/applications/org.kde.dolphin.desktop >"$app"
+printf '%s\n' '[Service]' 'ExecStart=' 'ExecStart=%h/.local/bin/wayne-dolphin --daemon' >"$HOME/.config/systemd/user/plasma-dolphin.service.d/wayne.conf"
+systemctl --user daemon-reload
+kbuildsycoca6 --noincremental

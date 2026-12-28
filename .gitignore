@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.so
+*.dat
+.env*
+protocols.json
+settings.json
+calendar.json
+tasks.json
+ambient.json
+build/

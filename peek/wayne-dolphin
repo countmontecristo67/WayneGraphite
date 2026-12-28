@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+plugin="$HOME/.local/share/WayneGraphite/qt"
+if [[ -f "$plugin/generic/libwaynepeek.so" ]]; then
+    export QT_PLUGIN_PATH="$plugin${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+    exec /usr/bin/dolphin -plugin waynepeek "$@"
+fi
+exec /usr/bin/dolphin "$@"

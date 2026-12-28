@@ -1,0 +1,5 @@
+#!/usr/bin/python3 -I
+from pathlib import Path
+import sys,dbus
+service=dbus.SessionBus().get_object('local.graphite.Widgets','/Shelf')
+service.Add([Path(p).absolute().as_uri() for p in sys.argv[1:]],dbus_interface='local.graphite.Shelf')

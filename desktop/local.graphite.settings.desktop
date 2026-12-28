@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WayneGraphite Settings
+GenericName=Настройки WayneGraphite
+Comment=Оформление, виджеты, протоколы и резервные копии
+Keywords=WayneGraphite;Настройки;Обои;Glass;Островок;
+Exec=/usr/bin/python3 "@HOME@/.local/share/WayneGraphite/desktop/settings.py"
+Icon=local.graphite.settings
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupWMClass=settings.py

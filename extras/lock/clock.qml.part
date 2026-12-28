@@ -1,0 +1,28 @@
+        Item {
+            id: clock
+            property Item shadow: clockShadow
+            visible: y > 0 && config.alwaysShowClock
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: (mainBlock.userList.y + mainStack.y)/2 - height/2
+            width: parent.width
+            height: Math.min(244, parent.height * .24)
+            property date now: new Date()
+            Timer {running:true; repeat:true; interval:1000; onTriggered:clock.now=new Date()}
+            Column {
+                anchors.centerIn: parent
+                spacing: 3
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: Qt.formatTime(clock.now, "hh:mm")
+                    font.family:"Noto Sans"; font.weight:Font.ExtraLight
+                    font.pixelSize:Math.floor(clock.height*.64); font.letterSpacing:-5
+                    color:"#eff6fa"; renderType:Text.NativeRendering
+                }
+                Text {
+                    anchors.horizontalCenter:parent.horizontalCenter
+                    text:clock.now.toLocaleDateString(Qt.locale("ru_RU"), "dddd, d MMMM").toUpperCase()
+                    font.pixelSize:Math.max(12,clock.height*.072);font.letterSpacing:3;color:"#dae7ef"
+                }
+                // WEATHER
+            }
+        }

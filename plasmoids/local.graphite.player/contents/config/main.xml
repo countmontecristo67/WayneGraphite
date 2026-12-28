@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"><kcfgfile name=""/>
+<group name="General">
+<entry name="accent" type="String"><default>#c3d7d0</default></entry>
+<entry name="glass" type="Int"><default>85</default></entry>
+<entry name="wayneVisible" type="Bool"><default>true</default></entry>
+</group></kcfg>

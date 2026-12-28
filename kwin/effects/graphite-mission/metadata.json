@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "graphite-mission",
+    "Name": "WayneGraphite Mission Control",
+    "Description": "Комнаты и окна WayneGraphite",
+    "EnabledByDefault": false,
+    "License": "GPL-3.0"
+  },
+  "X-Plasma-API": "declarativescript"
+}
